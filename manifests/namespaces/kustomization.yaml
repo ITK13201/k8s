@@ -16,3 +16,4 @@ resources:
 - external-secrets.yaml
 - gomi-no-hi.yaml
 - calendarrabbit.yaml
+- raceday.yaml

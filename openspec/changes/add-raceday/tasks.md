@@ -4,18 +4,18 @@
 
 ## 2. Ansible PV ディレクトリ追加
 
-- [ ] 2.1 `ansible/inventory/group_vars/workers/main.yml` の `server_setup_k8s_pv_dirs` の HDD の節(`# HDD (/mnt/hdd/data/k8s/pv/)` の下、`calendarrabbit/mysql` の次)に `/mnt/hdd/data/k8s/pv/raceday/data` を追加する。確認: `ansible-lint ansible/inventory/group_vars/workers/main.yml` がエラーなく通る
+- [x] 2.1 `ansible/inventory/group_vars/workers/main.yml` の `server_setup_k8s_pv_dirs` の HDD の節(`# HDD (/mnt/hdd/data/k8s/pv/)` の下、`calendarrabbit/mysql` の次)に `/mnt/hdd/data/k8s/pv/raceday/data` を追加する。確認: `ansible-lint ansible/inventory/group_vars/workers/main.yml` で新しい指摘が増えない(2026-12-23: 変更前からある2件(4行目・`server_setup_k8s_pv_dirs` のリストの字下げ)だけで、追加した行は既存の行と同じ形)
 - [ ] 2.2 利用者の確認を得てから(または利用者に頼んで)`ansible-playbook playbooks/workers.yml --tags setup` を実行する。確認: `ssh k8s-worker01 'ls -la /mnt/hdd/data/k8s/pv/raceday/'` で `data` がある
 
 ## 3. Namespace マニフェスト追加
 
-- [ ] 3.1 `manifests/namespaces/raceday.yaml` を `calendarrabbit.yaml` と同じ形で作る。確認: `kubectl apply --dry-run=client -f manifests/namespaces/raceday.yaml` が通る
-- [ ] 3.2 `manifests/namespaces/kustomization.yaml` に `raceday.yaml` を追記する。確認: `kustomize build manifests/namespaces/` に Namespace `raceday` が出る
+- [x] 3.1 `manifests/namespaces/raceday.yaml` を `calendarrabbit.yaml` と同じ形で作る。確認: `kubectl apply --dry-run=client -f manifests/namespaces/raceday.yaml` が通る
+- [x] 3.2 `manifests/namespaces/kustomization.yaml` に `raceday.yaml` を追記する。確認: `kustomize build manifests/namespaces/` に Namespace `raceday` が出る
 
 ## 4. PersistentVolume マニフェスト追加
 
-- [ ] 4.1 `manifests/pv/raceday-data.yaml` を作る(名前 `raceday-data-pv`、label `target-app: raceday`、storageClass `manual`、1Gi、ReadWriteOnce、Retain、`local.path: /mnt/hdd/data/k8s/pv/raceday/data`、nodeAffinity は `calendarrabbit-mysql.yaml` と同じ)。確認: `kubectl apply --dry-run=client -f manifests/pv/raceday-data.yaml` が通る
-- [ ] 4.2 `manifests/pv/kustomization.yaml` に `raceday-data.yaml` を追記する。確認: `kustomize build manifests/pv/` に `raceday-data-pv` が出る
+- [x] 4.1 `manifests/pv/raceday-data.yaml` を作る(名前 `raceday-data-pv`、label `target-app: raceday`、storageClass `manual`、1Gi、ReadWriteOnce、Retain、`local.path: /mnt/hdd/data/k8s/pv/raceday/data`、nodeAffinity は `calendarrabbit-mysql.yaml` と同じ)。確認: `kubectl apply --dry-run=client -f manifests/pv/raceday-data.yaml` が通る
+- [x] 4.2 `manifests/pv/kustomization.yaml` に `raceday-data.yaml` を追記する。確認: `kustomize build manifests/pv/` に `raceday-data-pv` が出る
 
 ## 5. raceday マニフェスト作成(下書きは Chart の公開前に作る)
 

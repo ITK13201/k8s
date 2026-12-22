@@ -1,0 +1,14 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: raceday
+resources:
+- external-secret.yaml
+helmCharts:
+- name: raceday
+  repo: oci://ghcr.io/itk13201
+  version: 0.1.0
+  releaseName: raceday
+  namespace: raceday
+  valuesFile: values.yaml
+  valuesMerge: override
