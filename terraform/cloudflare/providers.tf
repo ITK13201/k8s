@@ -20,3 +20,9 @@ provider "cloudflare" {
   alias     = "r2"
   api_token = var.cloudflare_r2_api_token
 }
+
+# Zero Trust 用（Account: Access: Apps and Policies Edit, Account: Cloudflare Tunnel Edit）
+provider "cloudflare" {
+  alias     = "zero_trust"
+  api_token = var.cloudflare_zero_trust_api_token
+}

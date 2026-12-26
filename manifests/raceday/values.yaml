@@ -2,7 +2,7 @@
 fullnameOverride: raceday
 image:
   repository: ghcr.io/itk13201/raceday-runner
-  tag: "0.1.2"
+  tag: "0.2.0"
 # Set false on race days; set back to true on days without races.
 suspend: false
 persistence:
@@ -12,3 +12,14 @@ persistence:
   volumeName: raceday-data-pv
 raceday:
   existingSecret: raceday-secret
+# Read-only MCP server for the claude.ai custom connector (Ingress: manifests/ingress/raceday-mcp.yaml).
+mcp:
+  enabled: true
+  image:
+    tag: "0.1.0"
+  allowedHosts:
+  - mcp.i-tk.dev
+  access:
+    teamDomain: i-tk.cloudflareaccess.com
+    # `terraform -chdir=terraform/cloudflare output raceday_mcp_access` の aud（apply の後に入れる）
+    audience: ""
