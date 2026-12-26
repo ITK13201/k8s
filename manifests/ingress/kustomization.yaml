@@ -10,3 +10,4 @@ resources:
 - prometheus.yaml
 - alertmanager.yaml
 - grafana.yaml
+- raceday-mcp.yaml

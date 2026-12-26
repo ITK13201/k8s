@@ -10,6 +10,12 @@ variable "cloudflare_r2_api_token" {
   description = "R2 バケット管理用 API トークン（Account:Cloudflare R2 Storage:Edit）"
 }
 
+variable "cloudflare_zero_trust_api_token" {
+  type        = string
+  sensitive   = true
+  description = "Zero Trust 用 API トークン（Account: Access: Apps and Policies Edit, Account: Cloudflare Tunnel Edit）"
+}
+
 variable "cloudflare_account_id" {
   type        = string
   description = "Cloudflare アカウント ID"

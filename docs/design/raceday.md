@@ -146,3 +146,19 @@ ansible-playbook playbooks/workers.yml --tags k8s_pv_dirs
    - `kubectl get pvc -n raceday` が `raceday-data-pv` に Bound
    - `kubectl get cronjob raceday -n raceday -o jsonpath='{.spec.suspend} {.spec.timeZone}'` が `true Asia/Tokyo`
    - 手動 Job を 1 回流し、clone の成功・終了コード 0・PVC への書き込み・Discord の起動通知を確認
+
+## MCP サーバー(raceday-mcp)
+
+change `add-raceday-mcp`(アプリ側は keiba-race-agent の change `raceday-mcp`)。当日処理の結果を、claude.ai のカスタムコネクタから読むだけの MCP サーバー。
+
+```
+claude.ai(スマホ) ── HTTPS ──→ Cloudflare Access(self_hosted + Managed OAuth)
+    └── mcp.i-tk.dev(A レコード、proxied)→ ingress-nginx → Service raceday-mcp → Deployment raceday-mcp
+                                                                    └── /data(runner と同じ PVC、readOnly)
+```
+
+- Chart `raceday` 0.2.0 の `mcp.enabled: true` で Deployment(replicas 1、`Recreate`)と Service が入る。Ingress は `manifests/ingress/raceday-mcp.yaml`。
+- Pod には Secret を渡さない。`Cf-Access-Jwt-Assertion` を毎回検証する(issuer `https://i-tk.cloudflareaccess.com`、aud は Access のアプリケーションの AUD タグ)ので、Cloudflare を通らないリクエストは 401/403。
+- runner はファイルをモード 0600 で書くので、MCP の Pod は runner と同じ uid(10001)で動く。
+- DNS と Access のアプリケーションは `terraform/cloudflare/raceday_mcp.tf`。グラントのセッションは 2 週間(切れたら claude.ai で再ログイン)。
+

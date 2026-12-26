@@ -1,0 +1,36 @@
+---
+# Cloudflare Access (self_hosted + Managed OAuth) sits in front of this host; the raceday-mcp Pod
+# verifies Cf-Access-Jwt-Assertion on every request, so a request that bypasses Cloudflare gets 401/403.
+# Do not push before the image with JWT verification is deployed (keiba-race-agent change raceday-mcp).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/tls-acme: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt"
+    cert-manager.io/private-key-algorithm: "ECDSA"
+    cert-manager.io/private-key-size: "384"
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+    nginx.ingress.kubernetes.io/limit-connections: "20"
+    nginx.ingress.kubernetes.io/limit-rps: "10"
+    nginx.ingress.kubernetes.io/limit-rpm: "300"
+    nginx.ingress.kubernetes.io/limit-burst-multiplier: "5"
+  name: raceday-mcp-ingress
+  namespace: raceday
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: mcp.i-tk.dev
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: raceday-mcp
+            port:
+              name: http
+  tls:
+  - hosts:
+    - mcp.i-tk.dev
+    secretName: raceday-mcp-itk-dev-secret
