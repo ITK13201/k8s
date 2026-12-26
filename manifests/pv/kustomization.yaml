@@ -24,3 +24,4 @@ resources:
 - moneyrabbit-mariadb.yaml
 - gomi-no-hi-redis.yaml
 - calendarrabbit-mysql.yaml
+- raceday-data.yaml
