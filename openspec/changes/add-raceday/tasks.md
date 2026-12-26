@@ -5,7 +5,7 @@
 ## 2. Ansible PV ディレクトリ追加
 
 - [x] 2.1 `ansible/inventory/group_vars/workers/main.yml` の `server_setup_k8s_pv_dirs` の HDD の節(`# HDD (/mnt/hdd/data/k8s/pv/)` の下、`calendarrabbit/mysql` の次)に `/mnt/hdd/data/k8s/pv/raceday/data` を追加する。確認: `ansible-lint ansible/inventory/group_vars/workers/main.yml` で新しい指摘が増えない(2026-12-23: 変更前からある2件(4行目・`server_setup_k8s_pv_dirs` のリストの字下げ)だけで、追加した行は既存の行と同じ形)
-- [ ] 2.2 利用者の確認を得てから(または利用者に頼んで)`ansible-playbook playbooks/workers.yml --tags k8s_pv_dirs` を実行する。確認: `ssh k8s-worker01 'ls -la /mnt/hdd/data/k8s/pv/raceday/'` で `data` がある
+- [x] 2.2 利用者の確認を得てから(または利用者に頼んで)`ansible-playbook playbooks/workers.yml --tags k8s_pv_dirs` を実行する。確認: `ssh k8s-worker01 'ls -la /mnt/hdd/data/k8s/pv/raceday/'` で `data` がある
 
 ## 3. Namespace マニフェスト追加
 
