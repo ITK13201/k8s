@@ -3,7 +3,7 @@ fullnameOverride: raceday
 image:
   repository: ghcr.io/itk13201/raceday-runner
   tag: "0.1.0"
-# Set false on the morning of the rehearsal (2026-12-26).
+# Set false on race days; set back to true on days without races.
 suspend: true
 persistence:
   enabled: true

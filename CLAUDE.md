@@ -59,6 +59,7 @@ Terraform state は Cloudflare R2 で管理。SSH 鍵は `~/.ssh/personal/pve/id
   - [MoneyRabbit デプロイ設計](docs/design/moneyrabbit.md)（家計管理PWAアプリ・Tailscale VPN限定）
   - [gomi-no-hi デプロイ設計](docs/design/gomi-no-hi.md)（ごみ収集日通知PWAアプリ・Tailscale VPN限定）
   - [CalendarRabbit デプロイ設計](docs/design/calendarrabbit.md)（チャット駆動予定登録PWAアプリ・Tailscale VPN限定）
+  - [raceday デプロイ設計](docs/design/raceday.md)（競馬の当日処理 CronJob・Discord 通知）
   - [ファイル整理設計](docs/design/cleanup.md)（Proxmox VE 移行後の不要ファイル・スクリプト整理計画）
 - [インシデント記録](docs/incidents/)（障害・ネットワーク問題の事後分析）
 
