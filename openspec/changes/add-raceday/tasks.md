@@ -29,13 +29,13 @@
 
 ## 7. ArgoCD 自動検出の確認
 
-- [ ] 7.1 ApplicationSet は `manifests/*` を自動検出するので追記は不要。6.1 の後に、利用者の確認を得てから master に push する。確認: `kubectl get application k8s-raceday -n argocd` があり、Synced・Healthy になる
+- [x] 7.1 ApplicationSet は `manifests/*` を自動検出するので追記は不要。6.1 の後に、利用者の確認を得てから master に push する。確認: `kubectl get application k8s-raceday -n argocd` があり、Synced・Healthy になる
 
 ## 8. デプロイ・動作確認
 
-- [ ] 8.1 Secret が ESO で作られている。確認: `kubectl get secret raceday-secret -n raceday -o jsonpath='{.data}'` に `GITHUB_TOKEN`・`DISCORD_WEBHOOK_URL`・`DISCORD_ERROR_WEBHOOK_URL` の3キーがある(値は表示しない)
-- [ ] 8.2 PVC が専用の PV にバインドされている。確認: `kubectl get pvc -n raceday` が Bound で、VOLUME が `raceday-data-pv`
-- [ ] 8.3 CronJob が止まった状態で配置されている。確認: `kubectl get cronjob raceday -n raceday -o jsonpath='{.spec.suspend} {.spec.timeZone}'` が `true Asia/Tokyo`
+- [x] 8.1 Secret が ESO で作られている。確認: `kubectl get secret raceday-secret -n raceday -o jsonpath='{.data}'` に `GITHUB_TOKEN`・`DISCORD_WEBHOOK_URL`・`DISCORD_ERROR_WEBHOOK_URL` の3キーがある(値は表示しない)
+- [x] 8.2 PVC が専用の PV にバインドされている。確認: `kubectl get pvc -n raceday` が Bound で、VOLUME が `raceday-data-pv`
+- [x] 8.3 CronJob が止まった状態で配置されている。確認: `kubectl get cronjob raceday -n raceday -o jsonpath='{.spec.suspend} {.spec.timeZone}'` が `true Asia/Tokyo`
 - [ ] 8.4 手動の Job を1回流す(`kubectl create job --from=cronjob/raceday raceday-manual-1 -n raceday`)。確認: initContainer の clone が成功し、メインのコンテナが終了コード 0 で終わり、PVC に `day/`・`applied/`・`notified/` ができ(書き込みの権限エラーが無い)、スマホに起動通知が届く
 
 ## 9. 設計書作成
