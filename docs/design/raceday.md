@@ -4,7 +4,7 @@
 
 raceday は keiba-race-agent リポジトリの当日処理（race-day runner）。前日に `reports/` に push された評価 JSON を読み、JRA 公式から当日情報（馬場・取消・除外・馬体重・騎手変更）とオッズを取得して、期待値と購入額を計算し、Discord の Webhook に通知する。LLM は使わない。
 常駐サービスではなく **CronJob**（既定 `*/2 7-17 * * *`、`Asia/Tokyo`）として動き、Ingress・Service は持たない。
-Helm チャートを **OCI レジストリ `oci://ghcr.io/itk13201`**（chart 名 `raceday`、version `0.1.0`）から参照してデプロイする（calendarrabbit と同じ OCI 参照方式）。chart の `appVersion` とイメージ tag はどちらも `0.1.0`。
+Helm チャートを **OCI レジストリ `oci://ghcr.io/itk13201`**（chart 名 `raceday`、version `0.1.0`）から参照してデプロイする（calendarrabbit と同じ OCI 参照方式）。chart の `appVersion` とイメージ tag はどちらも `0.1.1`。
 
 ## 2. コンポーネント構成
 
