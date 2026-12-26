@@ -2,7 +2,7 @@
 fullnameOverride: raceday
 image:
   repository: ghcr.io/itk13201/raceday-runner
-  tag: "0.1.1"
+  tag: "0.1.2"
 # Set false on race days; set back to true on days without races.
 suspend: false
 persistence:
